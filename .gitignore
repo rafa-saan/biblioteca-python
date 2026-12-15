@@ -1,0 +1,10 @@
+# Cache do Python
+__pycache__/
+*.pyc
+
+# Dados locais e backups de teste
+*.json
+backups/
+
+# Configurações de editor (VS Code)
+.vscode/
