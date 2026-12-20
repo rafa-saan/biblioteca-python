@@ -1,22 +1,40 @@
 from biblioteca import Biblioteca
 from models import Livro, Usuario
 from storage import carregar_dados, salvar_dados
+import os
 
+def limpar_tela():
+    os.system("cls" if os.name == "nt" else "clear")
+
+def pausar():
+    input("\nPressione Enter para voltar ao menu")
+
+def exibir_menu():
+    print("=" *40)
+    print("      SISTEMA DE BIBLIOTECA")
+    print("=" *40)
+    print("\n-- CADASTROS ---")
+    print("1 - Cadastrar Livro")
+    print("2 - Cadastrar Usuario")
+    print("\n-- EMPRÉSTIMOS ---")
+    print("3 - Realizar Empréstimo")
+    print("4 - Realizar Devolução")
+    print("8 - Renovar Empréstimo")
+    print("7 - Listar Empréstimos Ativos")
+    print("9 - Listar Empréstimos Atrasados")
+    print("10 - Livros mais emprestados")
+    print("\n-- PESQUISAS ---")
+    print("5 - Pesquisar Livros")
+    print("6 - Pesquisar Usuários")
+    print("11 - Busca Avançada")
+    print("\n-- SALVAR ---")
+    print("0 - Salvar e Sair")
+    
 biblioteca = Biblioteca()
 carregar_dados(biblioteca.livros, biblioteca.usuarios, biblioteca.emprestimos)
 while True:
-    print("1-Cadastrar Livro")
-    print("2-Cadastrar Usuario")
-    print("3-Realizar Empréstimo")
-    print("4-Realizar Devolução")
-    print("5-Pesquisar Livros")
-    print("6-Pesquisar Usuários")
-    print("7-Listar Empréstimos Ativos")
-    print("8-Renovar Empréstimo")
-    print("9-Listar Empréstimos Atrasados")
-    print("10-Livros mais emprestados")
-    print("11-Busca Avançada")
-    print("0-Salvar e Sair")
+    limpar_tela()
+    exibir_menu()
     try: 
         comando = int(input("Digite uma opção: "))
         if comando == 1:
@@ -29,6 +47,7 @@ while True:
             novo_livro = Livro(codigo_livro,titulo, autor, ano_de_publicacao, editora, estoque)
             if biblioteca.cadastrar_livro(novo_livro):
                 print("Livro cadastrado com sucesso!")
+                salvar_dados(biblioteca.livros, biblioteca.usuarios, biblioteca.emprestimos)
             else:
                 print("Erro: já existe um livro com esse código.")
         elif comando == 2:
@@ -39,21 +58,26 @@ while True:
             novo_usuario = Usuario(matricula, nome__completo, curso,telefone)
             if biblioteca.cadastrar_usuario(novo_usuario):
                 print("Usuario cadastrado com sucesso!")
+                salvar_dados(biblioteca.livros, biblioteca.usuarios, biblioteca.emprestimos)
             else :
                 print("Erro: ja existe um usuario com essa matricula")
         elif comando == 3:
             matricula = int(input("Qual a  matricula: "))
-            codigo_livro = int(input("Qual o codigo do livro"))
+            codigo_livro = int(input("Qual o codigo do livro: "))
             if biblioteca.realizar_emprestimo(matricula, codigo_livro):
                 print("Emprestimo realizado")
+                salvar_dados(biblioteca.livros, biblioteca.usuarios, biblioteca.emprestimos)
             else :
                 print("Emprestimo não realizado")
+            
         elif comando == 4:
             codigo_emprestimo = int(input("Qual o codigo de emprestimo: "))
             if biblioteca.realizar_devolucao(codigo_emprestimo):
                 print("Devolução realizada")
+                salvar_dados(biblioteca.livros, biblioteca.usuarios, biblioteca.emprestimos)
             else: 
-                print("Devolução não realizada")   
+                print("Devolução não realizada") 
+             
         elif comando == 5:
                termo = input("Digite o termo para busca: ")
                resultados = biblioteca.buscar_livros(termo)
@@ -74,20 +98,22 @@ while True:
             resultados = biblioteca.listar_emprestimos_ativos()
             if resultados:
                 for emprestimo in resultados:
-                    print(f"[{emprestimo.codigo_emprestimo}] {emprestimo.matricula} - {emprestimo.codigo_livro} | Data de Devolução:{emprestimo.data_devolucao}")
+                    print(f"[{emprestimo.codigo_emprestimo}] {emprestimo.matricula} - {emprestimo.codigo_livro} | Data de Devolução:{emprestimo.data_devolucao.strftime('%d/%m/%Y')}")
             else:
                 print("Nenhum emprestimo ativo encontrado")
         elif comando == 8:
             codigo_emprestimo = int(input("Qual o codigo de emprestimo: "))
             if biblioteca.renovacao_emprestimo(codigo_emprestimo):
                 print("Renovação Realizada")
+                salvar_dados(biblioteca.livros, biblioteca.usuarios, biblioteca.emprestimos)
             else:
                 print("Renovação não Realizada")
+            
         elif comando == 9:
             resultados = biblioteca.listar_emprestimos_em_atraso()
             if resultados:
                 for emprestimo in resultados:
-                    print(f"[{emprestimo.codigo_emprestimo}] {emprestimo.matricula} - {emprestimo.codigo_livro} | Data de Devolução:{emprestimo.data_devolucao}")
+                    print(f"[{emprestimo.codigo_emprestimo}] {emprestimo.matricula} - {emprestimo.codigo_livro} | Data de Devolução:{emprestimo.data_devolucao.strftime('%d/%m/%Y')}")
             else:
                 print("Nenhum emprestimo em atraso")   
 
@@ -120,5 +146,5 @@ while True:
             print("Opção inválida!")
     except ValueError:
         print("Entrada inválida! Digite apenas números.")
-        continue
+    pausar()
 input("\nPressione Enter para sair...")
