@@ -8,3 +8,6 @@ backups/
 
 # Configurações de editor (VS Code)
 .vscode/
+
+# Banco de dados local SQLite
+*.db
