@@ -14,10 +14,7 @@ Aplicação desktop e de linha de comando desenvolvida em **Python** para gerenc
 ## Estrutura do Projeto
 
 ```text
-biblioteca-python/
-├── models.py        # Entidades do sistema (Livro, Usuario, Emprestimo)
-├── biblioteca.py    # Regras de negócio, buscas e geração de relatórios
-├── storage.py       # Persistência de dados em banco SQLite (sqlite3)
-├── gui.py           # Interface gráfica desktop com Tkinter e ttk
-├── main.py          # Interface de linha de comando (CLI)
-└── .gitignore       # Arquivos ignorados pelo Git (*.db, __pycache__, etc.)
+├── models.py       # Entidades de domínio (Livro, Usuario, Emprestimo) e serialização
+├── biblioteca.py   # Regras de negócio, buscas e geração de relatórios
+├── storage.py      # Persistência em JSON (load/save) e rotina de backup
+└── main.py         # Interface de linha de comando (CLI) e tratamento de entradas
